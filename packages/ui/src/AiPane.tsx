@@ -8,6 +8,7 @@ const PRESETS: { label: string; kind: AiConnection['kind']; baseUrl: string; mod
   { label: 'Claude (API key)', kind: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-5-5', help: 'Create a key in the Claude Console.' },
   { label: 'OpenAI (API key)', kind: 'openai', baseUrl: 'https://api.openai.com/v1', model: '', help: 'Create a key on the OpenAI Platform.' },
   { label: 'Ollama (this computer)', kind: 'compatible', baseUrl: 'http://localhost:11434/v1', model: '', help: 'Free and private; no key needed.' },
+  { label: 'Router on this computer (OmniRoute, FreeLLMAPI…)', kind: 'compatible', baseUrl: 'http://localhost:', model: '', help: "Start the router, then copy its OpenAI-compatible address (ends in /v1) and a model name it lists. The key is the router's own, if it asks for one. Edit mode needs a model that supports tool calls." },
   { label: 'Other OpenAI-compatible', kind: 'compatible', baseUrl: 'https://', model: '', help: 'OpenRouter, LM Studio, a company gateway…' },
 ];
 
