@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Side scroll deck</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; overflow: hidden; font-family: system-ui, sans-serif; }
+  .deck { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 48px; }
+  .bar { padding: 12px 48px; border-top: 1px solid #ccc; }
+</style></head>
+<body>
+<main class="deck" id="deck">
+  <section class="slide"><h1>Side scroll title</h1><p>First slide.</p></section>
+  <section class="slide"><h2>Second</h2><p>Second slide.</p></section>
+  <section class="slide"><h2>Third</h2><p>Third slide.</p></section>
+</main>
+<nav class="bar">1 of 3</nav>
+</body></html>

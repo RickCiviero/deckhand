@@ -8,7 +8,7 @@ test.afterEach(async () => { await c?.app.evaluate(({ app }) => app.exit(0)).cat
 const original = (name: string): Buffer => fs.readFileSync(path.join(DECKS, 'decks', name));
 
 test.describe('every corpus deck opens and a no-op save is byte-identical', () => {
-  for (const name of ['ai-fixed-stage', 'responsive-scroll-snap', 'reveal-style', 'latin1-crlf', 'utf8-bom', 'malformed', 'plain-page', 'base64-images', 'multi-file', 'large-100', 'lorem-steps']) {
+  for (const name of ['ai-fixed-stage', 'responsive-scroll-snap', 'side-scroll-deck', 'reveal-style', 'latin1-crlf', 'utf8-bom', 'malformed', 'plain-page', 'base64-images', 'multi-file', 'large-100', 'lorem-steps']) {
     test(name, async () => {
       c = await launch(`${name}.html`);
       await ready(c.page);
@@ -18,6 +18,15 @@ test.describe('every corpus deck opens and a no-op save is byte-identical', () =
       expect(c.read().equals(original(`${name}.html`))).toBe(true);
     });
   }
+});
+
+test('viewport-sized deck with a sideways track keeps its slide height and is editable', async () => {
+  c = await launch('side-scroll-deck.html');
+  await ready(c.page);
+  const h = await deckFrame(c.page).evaluate(() => document.querySelector('.slide')!.getBoundingClientRect().height);
+  expect(h).toBeGreaterThan(300);
+  await clickObj(c.page, 'h1');
+  await expect(c.page.locator('[data-testid=path] button').first()).toBeVisible();
 });
 
 test('responsive deck: moving an in-layout card uses translate in vw, so it scales with the viewport', async () => {

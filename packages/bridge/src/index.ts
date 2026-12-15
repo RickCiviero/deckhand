@@ -182,7 +182,7 @@ a{pointer-events:auto}html{scroll-behavior:auto!important}[data-deckhand-editing
       if (hidden >= els.length - 2 && els.length > 1) {
         for (const e of els) if (e) e.style.display = e === target ? '' : 'none';
       } else {
-        if (els.length > 1) doc.documentElement.style.paddingBottom = '100vh'; // the last slides can then scroll to the top too (not for a single page, whose height is the viewport's)
+        if (els.length > 1 && doc.documentElement.scrollHeight > win.innerHeight + 1) doc.documentElement.style.paddingBottom = '100vh'; // only a page that scrolls vertically (a viewport-sized layout with its own scroller would collapse); the last slides can then scroll to the top too (not for a single page, whose height is the viewport's)
         target.scrollIntoView({ block: 'start', inline: 'start' });
         pinScroll(target);
       }
